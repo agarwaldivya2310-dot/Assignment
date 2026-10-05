@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSIGNMENT_3.2</title>
+
+    <style>
+        .Q&A {
+            display: flex;
+            width: 900;
+            padding: 20px;
+            justify-content: center;
+            margin-top: 100px;
+        }
+
+        .ques {
+            box-sizing: border-box;
+            justify-content: center;
+            padding: 20px 50px;
+            border: 1px solid blue;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            background-color: aliceblue;
+        }
+    </style>
+
+</head>
+
+<body>
+    <DIV class="Q&A">
+        <div>
+            <h3>4. A profile page contains a person's name, profile image, email address, and biography. Which
+                HTMLelements would you use for the image, email link, heading, and paragraph?</h3>
+            <!-- for image we will use <img> tag along with attributes as in alt.
+                 email link = <a> anchor tag will be used along with attributes as in href.
+                    heading = <h1> or <h2>  tag will be used depending on the hierarachy of the page and elements.
+                    paragraph = <p> tag will be used-->
+            <div class="ques">
+                <h2>Divya Kumari</h2>
+                <img src="/assests/MY PROFILE PHOTO.jpg" alt="photo of Divya Kumari" width="200px" height="250px">
+                <br>
+                <a href="www.linkedin.com/in/divya-kumari-0792158a" target="_blank" style="font-size: 10px;">Linkedin
+                    Profile of Divya Kumari</a>
+                <p>Proficient in developing detailed product drawings from initial concepts, fostering collaboration
+                    with design teams throughout project lifecycles. Expertise in best design practices relevant to
+                    interior utility products and gifting. Recognized for a strong work ethic, quick learning
+                    capabilities, and effective communication. Focused on contributing to a dynamic team environment and
+                    driving organizational success.</p>
+            </div>
+        </div>
+
+        <div>
+            <h3>5. You need a link that opens the university website in a new browser tab. Which HTML attribute controls
+                the destination and which attribute can control where it opens?</h3>
+
+            <!-- For a link to the university website that opens in a new browser tab, we use two key attributes on the <a> (anchor) tag:
+
+                   1. href = controls the destination (the URL of the university website).
+ 
+                   2. target = controls where it opens. Setting target="_blank" makes it open in a new tab. -->
+
+            <div class="ques">
+                <img src="/assests/webskitters logo.svg" alt="Logo webskitters"><br><br>
+                <a href="https://www.webskittersacademy.in/" target="_blank" style="font-size: 12px;">Click here to
+                    visit the Website</a>
+            </div>
+        </div>
+
+        <div>
+            <h3>6. A form asks for name, email, password, and date of birth. Which HTML input types would you choose
+                foreach field?</h3>
+
+            <!-- Name = <input type="text">
+
+                Email = <input type="email">
+
+                Password - <input type="password">
+
+                Date of Birth = <input type="date"> -->
+
+            <div class="ques">
+                <form action="">
+                    <label for="Username">Full Name:</label>
+                    <input type="text" name="Username" id="Name"><br><br>
+                    <label for="Email">Enter your Email Id:</label>
+                    <input type="Email" name="email" id="" placeholder="ex. abcd.1234@gmail.com"><br><br>
+                    <label for="password">Enter Password:</label>
+                    <input type="password"><br><br>
+                    <label for="Date of Birth">Date of Birth:</label>
+                    <input type="date" name="" id="" placeholder="dd/mm/yr"><br><br>
+                    <button>Create Profile</button>
+
+
+
+                </form>
+            </div>
+        </div>
+
+        <div>
+            <h3>7. A login form has an email field. The browser should prevent submission when the field is empty.
+                WhichHTML attribute can provide this basic validation?</h3>
+            <!-- the attribute used that allows browserv to prevent submission when the field is emplty is "required" on the input tag -->
+            <div class="ques">
+                <label for="Email">Enter your Email Id:</label>
+                <input type="Email" name="email" id="" placeholder="ex. abcd.1234@gmail.com" required><br><br>
+                <button>Submit</button>
+
+            </div>
+        </div>
+        <div>
+            <h3>8. An image fails to load. Which attribute should be added to img so users can still understand what
+                theimage represents?</h3>
+
+            <!-- we uplaod and image using the <img> tag. the attribute used alt tag carries an extra info. about the image added. 
+             so id the image is not displayed in the brower, the alt tag adds the information goven in it. -->
+
+            <div class="ques">
+                <img src="/assests/webskitters log.svg" alt="Logo Webskitters Academy"><br><br>
+                <a href="https://www.webskittersacademy.in/" target="_blank" style="font-size: 12px;">Click here to
+                    visit the Website</a>
+            </div>
+        </div>
+        <div>
+            <h3>9. A student uses multiple h1 elements just to make text look large. Why should heading elements
+                be selected based on document structure, and what should be used for visual sizing?</h3>
+
+
+            <!-- Heading elements like <h1>, <h2>, etc. should be chosen based on the document’s logical structure,
+                 not just for making text look big. They communicate hierarchy and meaning to browsers, 
+                 search engines, and assistive technologies (like screen readers).
+
+                 If a student uses multiple <h1> tags only for size, it breaks the semantic outline of the page and 
+                    can confuse accessibility tools. Instead:
+                    Use headings (<h1>, <h2>, etc.) to represent the content hierarchy.
+                    Use CSS for visual styling and sizing, e.g.: -->
+
+            <div class="ques">
+                <h2>Section Title</h2>
+
+                <style>
+                    h2 {
+                        font-size: 28px;
+                        /* controls visual size */
+                        font-weight: bold;
+                    }
+                </style>
+            </div>
+        </div>
+
+        <div>
+            <h3>10. You need a navigation area containing links to Home, About, Courses, and Contact. Which semantic
+                HTML
+                element is appropriate?</h3>
+
+            <!-- To navigate an area with links and about, contact us section the semantic tag to be used is the <nav> tag.
+                    whivh clearly defined and differentiates it from thr rest of the header, footer and body section. 
+                     Inside it, we'd typically use an unordered list (<ul>) with list items (<li>) holding the anchor tags (<a>).-->
+
+            <div class="ques">
+                <nav class="q_10">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <style>
+                    .q_10 {
+                        background-color: rgb(180, 243, 245);
+                        padding: 20px;
+                        width: 80%;
+                        justify-content: center;
+
+                    }
+
+                    nav ul {
+                        display: flex;
+                        gap: 30px;
+                        list-style-type: none;
+                        justify-content: center;
+                    }
+
+                    nav a {
+                        text-decoration: none;
+                        color: black;
+                    }
+                </style>
+            </div>
+        </div>
+        <div>
+            <h3>12. You want every course card to share the same CSS rule. Which HTML attribute should you use, and
+                whatis its purpose?</h3>
+            <!-- To share the same css rule to every card we use global css (*)
+                You should use the class attribute in HTML. Its Purpose is:-
+                * It lets group multiple elements under the same name.
+
+                * We can then write a single CSS rule targeting that class, and all elements with that class will share the same styling.
+
+                * This avoids repetition, keeps code clean, and makes it easy to maintain or update styles later. -->
+            <div class="ques">
+                <form action="">
+                    <div>
+                        <div class="class_exp">
+                            <label for="">Username</label>
+                            <input type="text" placeholder="Enter here" required />
+                        </div>
+
+                        <div class="class_exp">
+                            <label for="">Password</label>
+                            <input type="password" name="" id="" placeholder="*****">
+                        </div>
+
+                        <div class="class_exp">
+                            <button>Login</button>
+                            <button>Sign In</button>
+                        </div>
+                    </div>
+
+                </form>
+                <style>
+                    .class_exp {
+                        display: block;
+                        margin-bottom: 20px;
+                    }
+
+                    .class_exp label {
+                        font-family: Impact, Haettenschweiler, 'Arial Narrow medium', sans-serif;
+                        color: rgb(63, 62, 62);
+                        display: flex;
+                        margin-bottom: 10px;
+                    }
+
+                    .class_exp input {
+                        padding: 20px;
+                        width: 400px;
+                        font-size: 12px;
+                        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                        border-radius: 10px;
+                        border: 1px black;
+                        box-sizing: border-box;
+                        box-shadow: 0px 4px 12px rgb(211, 209, 209);
+
+                    }
+
+                    .class_exp button {
+                        padding: 10px 40px;
+                        font-size: 20px;
+                        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                        border-radius: 10px;
+                        box-sizing: border-box;
+                        display: inline;
+                        border: 1px white solid;
+                        background-color: black;
+                        color: white;
+                    }
+                </style>
+
+            </div>
+        </div>
+
+        <div>
+            <h3>
+                13. A developer writes id="card" on ten different elements. Why can this cause problems, and when
+                shouldan id normally be used?
+            </h3>
+            <!-- IDs must be unique within a page. They are meant to identify one specific element.ex, password or username
+
+             If multiple elements share the same ID, CSS and other selectors may behave unpredictably, since they expect a single match.
+
+             Accessibility tools and search engines rely on unique IDs for clarity, so duplication can confuse them.
+
+            When should an id be used?
+               To uniquely identify one element on the page (e.g., a specific section, form, or button).
+
+               For linking directly to that element with an anchor (<a href="#card">).
+
+               For targeting a single element in CSS or JavaScript when it must be distinct.
+
+               For styling or grouping multiple elements, the correct choice is the class attribute, not id. -->
+            <div class="ques">
+                <div class="right">
+                    <div class="Sec">Section 1</div>
+                    <div class="Sec">Section 2</div>
+                    <div class="Sec">Section 3</div>
+                    <div class="Sec">Section 4</div>
+                </div>
+
+                <div class="wrong">
+                    <div id="Card">Card 1</div>
+                    <div id="Card">Card 2</div>
+                    <div id="Card">Card 3</div>
+                    <div id="Card">Card 4</div>
+                </div>
+                <style>
+                    .Sec {
+                        box-sizing: border-box;
+                        border: 1px solid black;
+                        border-radius: 10px;
+                        padding: 10px;
+                        width: 150px;
+                        margin-bottom: 20px;
+                        text-align: center;
+                    }
+                </style>
+
+            </div>
+        </div>
+
+        <div>
+            <h3>
+                14. You need a checkbox to be selected automatically when the page loads. Which HTML attribute can
+                do this?
+            </h3>
+            <!-- You can make a checkbox selected automatically on page load by adding the checked 
+                 attribute to the <input type="checkbox">. -->
+            <div class="ques">
+                <div>
+                    <div>
+                        <input type="text" placeholder="Enter Username here" required />
+                    </div>
+
+                    <div>
+                        <input type="password" name="" id="" placeholder="Enter Password">
+                    </div>
+
+                    <div>
+                        <button>Login</button>
+
+                    </div>
+                    <label for="">
+                        <input type="checkbox" name="" id="" checked>Agree to Terms & Service
+                    </label>
+                </div>
+            </div>
+
+        </div>
+
+        <div>
+            <h3>
+                15. A form input should be disabled until the user selects a plan. Which HTML attribute can
+                temporarilyprevent editing?
+            </h3>
+            <!--You can temporarily prevent a form input from being edited by using the disabled attribute.  -->
+            <div class="ques">
+                <form>
+                    <label for="plan">Choose a plan:</label>
+                    <select id="plan" name="plan">
+                        <option value="">--Select--</option>
+                        <option value="basic">Basic</option>
+                        <option value="premium">Premium</option>
+                    </select>
+                    <br><br>
+
+                    <label for="coupon">Coupon Code:</label>
+                    <input type="text" id="coupon" name="coupon" disabled>
+                </form>
+            </div>
+        </div>
+
+        <div>
+            <h3>17. You want an input to display a short hint such as 'Enter your phone number'. Which attribute is
+                designedfor this?</h3>
+            <!-- to display a small detail regarding the input box, placeholder attribute inside input element will be used.  -->
+            <div class="ques">
+                <div>
+                    <input type="text" placeholder="Enter Username here" required />
+                </div>
+
+                <div>
+                    <input type="password" name="" id="" placeholder="Enter Password">
+                </div>
+            </div>
+        </div>
+        <div>
+            <h3>18. A form field should accept only an email-like value using browser-level input validation. Which
+                input typewould you choose?</h3>
+            <!--we use <input type="email"required/> works:
+
+                It ensures the input follows a valid email format (e.g., must contain @ and a domain).
+
+                Browsers provide built-in validation without extra JavaScript.
+
+                On mobile devices, it often shows a keyboard optimized for email entry.
+
+                * Adding required ensures the field cannot be left blank.* -->
+            we can even add pseudo element to add extra emphasis.
+            <div class="ques">
+                <form>
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        </div>
+        <div>
+            <h3>
+                19. A website uses the same blue color for all primary buttons. The developer wants to change the color
+                in one place. How could a CSS custom property help?
+            </h3>
+            <!-- a uniform property is applied for all the Primary button in a p-age. 
+             so to apply a different color in one button will require a different <div class="diff_btn">, 
+            which can be further called out when apllying css.  -->
+            <div class="ques">
+                <button class="primary_btn">SignUp</button>
+                <button class="secondary_btn">SignIn</button>
+                <button class="tertiary_btn">Forgot Password?</button>
+            </div>
+            <style>
+                :root {
+                    --primary-color: black;
+                    /*defined once*/
+                    --secondary-color: white;
+                    /*accent color*/
+                    --tertiary-color: green;
+
+                }
+
+                .primary_btn {
+                    background-color: var(--primary-color);
+                    color: white;
+                    padding: 10px;
+                    width: 100px;
+                    border: none;
+                }
+
+                .secondary_btn {
+                    background-color: var(--secondary-color);
+                    color: black;
+                    padding: 10px;
+                    width: 100px;
+                    border: 1px solid grey;
+                }
+
+                .tertiary_btn {
+                    border: none;
+                    background-color: white;
+                    color: var(--tertiary-color);
+                    text-decoration: underline;
+                }
+            </style>
+        </div>
+
+
+        <div>
+            <h3>20. A heading has a large gap below it. Which box-model property would you inspect if the gap is outside
+                the element's border?
+            </h3>
+            <!-- margin property under box model, will be inspected if there is a large gap below the heading 
+             margin-bottom property will be inspected if the gap is outside the border-->
+            <div class="ques">
+                <h2>Box Model Property</h2>
+                <h3>Margin</h3>
+                <h3>Padding</h3>
+                <h3>Border</h3>
+                <h3>Content</h3>
+            </div>
+            <style>
+                h2 {
+                    margin-bottom: 30px;
+                }
+
+                h3 {
+                    margin-bottom: 10px;
+                }
+            </style>
+        </div>
+
+        <div>
+            <h3>21. A card's text is too close to its border. Which box-model property should be increased?</h3>
+            <!-- Padding-right and left will be increased to create gap between text and border of the card.
+             Padding -->
+            <div class="ques">
+                <div class="card_1">
+                    <img src="/assests/car.jpeg" alt="car">
+                    <p>A sports car is a low, agile vehicle built for dynamic handling, fast acceleration, and an
+                        engaging
+                        driving experience</p>
+
+                </div>
+                <style>
+                    .card_1 {
+                        box-sizing: border-box;
+                        padding: 30px;
+                        background-color: white;
+                        border-radius: 30px;
+                        margin: 10px;
+                        justify-content: center;
+                        width: 500px;
+                        box-shadow: 0px 2px 8px rgb(227, 222, 222);
+                    }
+                </style>
+            </div>
+        </div>
+        <div>
+            <h3>
+                22. All paragraph text should use Arial and have a line-height of 1.6. Which CSS properties would you
+                use?
+            </h3>
+            <!-- font family and line-height are the css property that will be used -->
+            <div class="ques">
+                <h2>About Sports Car</h2>
+                <p style="font-family: Arial, Helvetica, sans-serif; line-height: 1.6; font-size: 16px;">A sports car is
+                    a type of automobile that is designed with an emphasis on dynamic performance, such
+                    as handling, acceleration, top speed, the thrill of driving, and racing capability. Sports cars
+                    originated in Europe in the early 1910s and are currently produced by many manufacturers around the
+                    world.</p>
+            </div>
+        </div>
+
+        <div>
+            <h3>23. You need a button to change its background color when the mouse pointer is over it. Which
+                pseudo-class should be used?</h3>
+            <!--To change the color of the button while the mouse points over it, we can use :hover.  -->
+            <div class="ques">
+                <button>Submit</button>
+                <style>
+                    button {
+                        background-color: #0077cc;
+                        color: white;
+                        padding: 10px 20px;
+                        border: none;
+                        border-radius: 4px;
+                    }
+
+                    button:hover {
+                        background-color: #01548f;
+                        /* new color on hover */
+                    }
+                </style>
+            </div>
+        </div>
+        <div>
+            <h3>
+                24. A form input should receive a visible border when the user clicks into it. Which pseudo-class is
+                commonly used?
+            </h3>
+            <!-- :focus will be used :
+             This pseudo-class applies styles when an element (like a form input) is focused—meaning the user has 
+             clicked into it or navigated to it with the keyboard.-->
+            <div class="ques">
+                <form action="">
+                    <div class="form_1">
+                        <input type="email" placeholder="Enter your email id" required style="padding: 20px; width: 300px; background-color: white;
+                         box-shadow: 0px 2px 10px rgb(179, 177, 177); margin-bottom: 10px;" />
+                    </div>
+                    <div class="form_1">
+                        <input type="Password" placeholder="Password" required style="padding: 20px; width: 300px; background-color: white;
+                         box-shadow: 0px 2px 10px rgb(179, 177, 177);" />
+                    </div>
+                </form>
+
+            </div>
+            <style>
+                .form_1 input:focus {
+                    border: 2px solid blue;
+                    outline: none;
+                }
+            </style>
+
+        </div>
+
+        <div>
+            <h3>
+                25. Three cards should appear side-by-side on desktop and stack vertically on small screens. Which
+                layout technique and responsive feature could you use?
+            </h3>
+            <!--To place three cards side‑by‑side on desktop and stack them vertically on smaller screens,
+            we use a flexbox or CSS grid layout combined with media queries for responsiveness.  -->
+            <div class="ques">
+                <h1 style="text-align: center;">Our Fitness Plans</h1>
+                <div class="cards">
+                    <div class="card">
+                        <h2>Basic Plan</h2>
+                        <p>Perfect for starters.</p>
+                    </div>
+                    <div class="card">
+                        <h2>Standard Plan</h2>
+                        <p>Best value for most users.</p>
+                    </div>
+                    <div class="card">
+                        <h2>Premium Plan</h2>
+                        <p>All features included.</p>
+                    </div>
+                </div>
+
+            </div>
+            <style>
+                .cards {
+                    display: flex;
+                    gap: 20px;
+                }
+
+                .card {
+                    padding: 20px 40px;
+                    background-color: #f9f9f9;
+                    border-radius: 15px;
+                    text-align: center;
+                    box-shadow: 0px 4px 12px rgb(220, 220, 220);
+                    flex: 1;
+                }
+
+                @media (max-width: 768px) {
+                    .cards {
+                        flex-direction: column;
+                    }
+                }
+            </style>
+        </div>
+        <div>
+            <h3>26. A student writes .card { color: red; } but the card's background remains white. Which property
+                should bechanged if the goal is a red background?</h3>
+            <!-- instead of color which changes the fond color of the card, if the css property of background-color was changed to red, 
+                 the background color of the card would have changed to red. -->
+            <div class="ques">
+                <div class="card_2">
+                    <img src="/assests/car.jpeg" alt="car">
+                    <p>A sports car is a low, agile vehicle built for dynamic handling, fast acceleration, and an
+                        engaging
+                        driving experience</p>
+                </div>
+                <style>
+                    .card_2 {
+                        box-sizing: border-box;
+                        padding: 30px;
+                        background-color: antiquewhite;
+                        border-radius: 30px;
+                        margin: 10px;
+                        justify-content: center;
+                        width: 500px;
+                        box-shadow: 0px 2px 8px rgba(21, 21, 21, 0.394);
+                    }
+                </style>
+            </div>
+        </div>
+
+        <div>
+            <h3>27. You want a paragraph to show one line and display an ellipsis when text is too long. Which
+                CSSproperties could solve this?</h3>
+            <!-- a combination of css applied over paragraph elemt will give the desired result -->
+            <div class="ques">
+                <p class="p_2">
+                    Work-life balance means giving fair attention to your career and your private life. It ensures that
+                    work does not consume your entire day.
+                    Global surveys show that 83% of employees now rank work-life balance as a top motivator, even
+                    beating salary.
+                    Signs of Work-Life Imbalance
+                    • Constant physical and mental fatigue
+                    • Trouble sleeping or feeling anxious
+                    • Strained relationships with family and friends
+                    • Loss of interest in hobbies and personal goals
+                    • Frequent illness or burnout at work
+                </p>
+            </div>
+            <style>
+                .p_2 {
+                    white-space: nowrap;
+                    /* keep text on one line */
+                    overflow: hidden;
+                    /* hide overflowing text */
+                    text-overflow: ellipsis;
+                    /* show "..." when cut off */
+                    width: 1000px;
+                    /* set a fixed width */
+                }
+            </style>
+        </div>
+
+        <div>
+            <h3>
+                28. A navigation link should have no underline normally but become underlined when hovered. Which
+                CSSproperty and pseudo-class would you use?
+            </h3>
+            <!-- :hover property will be used to emphasis the link with underlive when the mouse hovers over it. -->
+            <div class="ques">
+                <nav class="q_28">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+        </div>
+        <style>
+            .q_28 {
+                display: flex;
+                gap: 30px;
+                flex: 1;
+            }
+
+            .q_28 a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </div>
+
+    <div>
+        <h3>29. A notification badge must stay in the same place relative to its parent card. Which position value
+            iscommonly used on the badge, and what should be applied to the parent?</h3>
+        <!-- 
+            For a notification badge that must stay fixed relative to its parent card, the appropriate way is:
+
+        for Badge: position used : absolute; so we can place it precisely (e.g., top‑right corner).
+
+        Parent card: position used: relative; so the badge’s absolute positioning is calculated relative to the card, not the entire page. -->
+        <div class="ques">
+            <div class="card_3">
+                <img src="/assests/webskitters logo.svg" alt="webskitters">
+                <h3>Divya Kumari</h3>
+                <span class="badge">3</span>
+                <form action="">
+                    <input class="form_29" type="username" placeholder="Username" required />
+                    <input class="form_29" type="password" placeholder="Password" required />
+                </form>
+            </div>
+            <style>
+                .card_3 {
+                    position: relative;
+                    padding: 30px;
+                    background-color: whitesmoke;
+                    border-radius: 30px;
+                    margin: 10px;
+                    justify-content: center;
+                    text-align: center;
+                    width: 500px;
+                    box-shadow: 0px 2px 8px rgba(21, 21, 21, 0.394);
+                }
+
+                .form_29 {
+
+                    display: flex;
+                    width: 100%;
+                    padding: 10px;
+                    margin-bottom: 10px;
+                    border-radius: 10px;
+                    border: none;
+                    background-color: white;
+                    box-shadow: 0px 2px 10px rgba(128, 128, 128, 0.389);
+                }
+
+                .badge {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: red;
+                    color: white;
+                    border-radius: 50%;
+                    padding: 5px 10px;
+                    font-size: 14px;
+                }
+            </style>
+        </div>
+        <div>
+            <h3>30. You need a header that stays visible at the top of the viewport while the user scrolls. Which
+                position valuecould you consider, and what top value is typically required?</h3>
+            <!-- position: fixed; → keeps the header locked to the viewport, independent of page scroll.Top: 0; -->
+            <div class="ques">
+                <header>
+                    <h1>My Website</h1>
+                    <nav>
+                        <a href="#home">Home</a> |
+                        <a href="#about">About</a> |
+                        <a href="#contact">Contact</a>
+                    </nav>
+                </header>
+
+                <main>
+                    <p>Lots of content here...</p>
+                    <p>Keep scrolling...</p>
+                    <p>The header stays visible!</p>
+                </main>
+            </div>
+            <style>
+                header {
+                    position: fixed;
+                    /* stays in place */
+                    top: 0;
+                    /* pinned to top */
+                    left: 0;
+                    width: 100%;
+                    /* full width */
+                    background: #0077cc;
+                    color: white;
+                    padding: 15px;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                    z-index: 1000;
+                    /* ensures it stays above other content */
+                    text-align: center;
+                }
+
+                main {
+                    margin-top: 80px;
+                    /* prevent content from hiding behind header */
+                }
+            </style>
+        </div>
+
+    </DIV>
+
+</body>
+
+</html>
