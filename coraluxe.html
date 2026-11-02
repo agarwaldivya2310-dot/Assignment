@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coraluxe Hotel Booking</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background-color: whitesmoke;
+
+        }
+
+        body h4 {
+            font-family: daizen;
+            color: #c92c3a;
+            font-size: 28px;
+
+        }
+
+        body h2 {
+            font-weight: bolder;
+            font-size: 72px;
+            font-family: cormorant garamond;
+
+        }
+
+        body h3 {
+            font-family: cormorant garamond;
+            font-size: 28px;
+            font-weight: bolder;
+
+
+        }
+
+        body h5 {
+            font-family: playfair display;
+            font-size: 24px;
+        }
+
+        body h6 {
+            font-family: playfair display;
+            font-size: 18px;
+
+        }
+
+        body p {
+            color: gray;
+            font-size: 16px;
+            line-height: 1.6;
+           
+        }
+
+        @media (max-width:992px) {
+            body h2 {
+                font-weight: bold;
+                font-size: 56px;
+            }
+
+            body h3 {
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            body h4 {
+                font-size: 22px;
+            }
+
+            body h5 {
+                font-size: 20px;
+            }
+
+            body h6 {
+                font-size: 16px;
+            }
+
+            body p {
+                font-size: 15px;
+            }
+        }
+
+
+
+        /* Navbar */
+        .navbar {
+            background: #0e2a4e;
+            display: flex;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            justify-content: space-between;
+            position: fixed;
+            align-items: center;
+        }
+
+        .navbar .nav-link {
+            color: #fff !important;
+            margin: 15px;
+
+        }
+
+        .btn-red {
+            background-color: #e63946;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-red:hover {
+            background-color: #c92c3a;
+            color: #fff;
+        }
+
+        /* Carousel */
+        .carousel-item {
+            height: 100vh;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Overlay Booking Form */
+        .booking-form {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: transparent 10% black;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 90%;
+        }
+
+        .booking-form .form-control,
+        .booking-form .form-select {
+            margin-bottom: 10px;
+        }
+
+        .booking-form .btn-red {
+            width: 100%;
+        }
+
+        /* Hero Text */
+        .hero-text {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+        }
+
+
+
+        .hero-text h5 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .welcome {
+            width: 90%;
+            max-width: 1200px;
+            background-color: whitesmoke;
+            margin: 100px auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .welcome_image img {
+            width: 100%;
+            display: block;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+
+        .welcome content {
+            width: 100%;
+        }
+
+        .signature {
+            width: 120px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 992px) {
+
+            .welcome {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .welcome_image {
+                order: 1;
+            }
+
+            .content {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .welcome {
+                width: 95%;
+                margin: 60px auto;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .signature {
+                display: block;
+                margin: 0 auto 15px;
+                width: 100px;
+            }
+        }
+
+
+        .stats_section {
+            position: relative;
+            background: url('assests/website1 images/luxury villa.jpg')no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            margin-top: 100px;
+        }
+
+        /* translucent overlay */
+        .stats_overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .stats_container {
+            position: relative;
+            z-index: 2;
+            justify-content: space-around;
+            width: 90%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+
+        }
+
+        .stat_card {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .stat_card img {
+            width: 70px;
+            height: 70px;
+            background-color: #c92c3a;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+
+
+        @media (max-width: 576px) {
+
+            .stats_section {
+                padding: 60px 0;
+            }
+
+            .stats_container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .stat_card {
+                padding: 20px;
+            }
+        }
+
+        .our_rooms {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        /* Container */
+
+        .our_rooms .container {
+            width: 90%;
+            margin-top:50px;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        /* Card */
+
+        .our_rooms .card {
+            flex: 1 1 45%;
+            max-width: 350px;
+
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 20px;
+
+            background: #fff;
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+        }
+
+        /* Left Side */
+
+        .card_fluid {
+            background: #f1f1f1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .price-box {
+            background: #c92c3a;
+            color: white;
+            padding: 15px 10px;
+        }
+
+        .price-box h3 {
+            margin: 0;
+        }
+
+        .price-box p {
+            color: white;
+            margin: 0;
+        }
+
+        .amenities {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .amenities img {
+            width: 20px;
+        }
+
+        .amenities h6 {
+            margin-top: 5px;
+            color: #666;
+        }
+
+        /* Right Side */
+
+        .card_body {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .img_box {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 15px;
+            max-width: 250px;
+            height: 100px;
+            border-radius: 5px;
+          
+        }
+
+        .img_box img {
+            width: 100%;
+            display: block;
+            transition: transform .5s ease;
+            object-fit: cover;
+              align-items: center;
+        }
+
+        .img_box:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Room Size */
+
+        .room-size {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+
+            background: rgba(0, 0, 0, .8);
+            color: white;
+
+            padding: 6px 12px;
+            border-radius: 4px;
+
+            font-size: 13px;
+        }
+
+        /* Button */
+
+        .btn-red {
+            background: #e63946;
+            color: white;
+            text-decoration: none;
+
+            padding: 10px 20px;
+            border-radius: 5px;
+
+            display: inline-block;
+            margin-top: auto;
+
+            transition: .3s ease;
+        }
+
+
+        @media (max-width: 992px) {
+
+            .section-title {
+                font-size: 52px;
+            }
+
+            .our_rooms .card {
+                flex: 1 1 30%;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .section-subtitle {
+                font-size: 28px;
+            }
+
+            .our_rooms .card {
+                grid-template-columns: 1fr;
+                width: 100%;
+            }
+
+            .card_fluid {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .amenities {
+                flex: 1 1 10%;
+            }
+
+            .card_body {
+                text-align: center;
+            }
+
+            .btn-red {
+                width: 100%;
+            }
+        }
+
+        .feature .container {
+            margin-top: 100px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            /* ensures stacking on smaller screens */
+        }
+
+        .feature .body {
+            flex: 1 1 50%;
+            text-align: left;
+        }
+
+        .feature .amenities {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* two amenities per row */
+            gap: 20px;
+        }
+
+        .feature .amn {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature .amn:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature .amn img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .feature .amn_body h3 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .feature .amn_body p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .feature_img {
+            flex: 1 1 40%;
+        }
+
+        .feature_img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .feature .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature .body {
+                text-align: center;
+            }
+
+            .feature .amenities {
+                grid-template-columns: 1fr;
+                /* stack amenities */
+            }
+        }
+
+        .activities {
+            text-align: center;
+            padding: 80px 10%;
+        }
+
+        .activities h2 {
+            margin-bottom: 50px;
+        }
+
+        .activities .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .activities .card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .activities .card img {
+            width: 70px;
+            margin-bottom: 20px;
+        }
+
+        .activities .card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .activities .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100px;
+            width: 0;
+            height: 100%;
+            background: #9693934c;
+            z-index: 0;
+            /* dark overlay */
+            transition: left 0.5s ease;
+            /* smooth sliding */
+            box-shadow: 0px 2px 8px rgba(21, 21, 21, 0.116);
+
+
+        }
+
+        .activities .card:hover::before {
+            left: 0;
+            width: 100%;
+
+            /* slide in to cover card */
+        }
+
+        /* .activities .card span {
+            position: relative;
+            z-index: 1;
+            color: black;
+            transition: color 0.5s ease;
+        } */
+
+        @media (max-width: 992px) {
+            .activities .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .activities .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        .testimonial {
+            display: block;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: aliceblue;
+            padding: 50px;
+            background-size: cover;
+            margin-top: 100px;
+
+
+        }
+
+        .testimonial h2 {
+            font: 72px cormorant garamond bolder;
+
+        }
+
+        .testimonial h4 {
+            font-family: daizen;
+            color: #c92c3a;
+            font-size: 36px;
+        }
+
+        .testimonial .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .testimonial .card {
+            height: auto;
+            flex: 0 0 333px;
+            border: none;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            background: none;
+            scroll-snap-align: start;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .testimonial .comment {
+            background-color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 5px;
+            gap: 15px;
+
+
+        }
+
+        .testimonial .bottom {
+            margin: 10px;
+            gap: 10px;
+            background: none;
+
+
+        }
+
+        .testimonial .portrait {
+            width: 100px;
+            height: 100px;
+            border-radius: 5px;
+            overflow: hidden;
+
+
+        }
+
+        .testimonial .portrait img {
+            width: 100%;
+        }
+
+        .testimonial .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial .carousel {
+            -ms-overflow-style: none;
+            /* IE/Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .testimonial .about {
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive breakpoints */
+        @media (max-width: 992px) {
+            .testimonial .carousel {
+                flex: 0 0 50%;
+                /* 2 cards per row on tablets */
+                padding: 10px;
+            }
+
+            .testimonial h2 {
+                font-size: 36px;
+                margin: 0;
+                padding: 0;
+                text-align: center;
+                color: blue;
+            }
+
+            .testimonial h4 {
+                font-size: 24px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+            .testimonial .carousel {
+                flex: 0 0 100%;
+                /* 1 card per row on mobile */
+            }
+        }
+
+        .blog {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .blog .container {
+            width: 90%;
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .blog .card {
+            background-color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            flex: 1;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .blog .top {
+            border-radius: 5px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog .detail {
+            display: flex;
+            gap: 10px;
+            align-items: last baseline;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            background-color: rgb(236, 236, 236);
+            height: 40px;
+            width: 100%;
+        }
+
+        .blog .top img {
+            width: 100%;
+
+        }
+
+        .blog .calender {
+            background-color: #e63946;
+            padding: 5px 30px;
+            color: white;
+            gap: 0;
+        }
+
+        .blog .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 992px) {
+            .blog .card {
+                flex: 1 1 45%;
+                /* 2 cards per row on tablets */
+            }
+
+            .blog h2 {
+                font-size: 56px;
+            }
+
+            .blog .calender {
+                background-color: #e63946;
+                padding: 2px 16px;
+                color: white;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .blog .card {
+                flex: 1 1 100%;
+                /* 1 card per row on mobile */
+            }
+
+            .blog h2 {
+                font-size: 48px;
+            }
+
+            .blog .calender {
+                background-color: #e63946;
+                padding: 2px 16px;
+                color: white;
+                gap: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 100px;
+            background: #072b61;
+            color: #fff;
+            padding: 70px 8% 30px;
+            position: relative;
+        }
+
+        .footer_container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+            gap: 20px;
+        }
+
+        .footer_col h3 {
+            margin-bottom: 30px;
+        }
+
+        .footer_col p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: white;
+        }
+
+        .footer_col p i {
+            margin-right: 12px;
+        }
+
+        .footer_col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer_col ul li {
+            margin-bottom: 18px;
+        }
+
+        .footer_col ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .footer_col ul li a:hover {
+            color: #ff4d4d;
+            word-spacing: 3px;
+        }
+
+        .footer_col ul li i {
+            margin-right: 12px;
+        }
+
+        .footer .social-links {
+            display: flex;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .footer .social-links a {
+            width: 35px;
+            height: 35px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15%;
+            font-size: 18px;
+            background-color: #e63946;
+            transition: .3s;
+        }
+
+        .footer .social-links a:hover {
+            background: #fff;
+            color: #f44336;
+        }
+
+
+        .gallery .photo_box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .gallery .pht {
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 5px;
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 50px;
+            display: block;
+            justify-content: center;
+            align-items: center;
+            object-fit: cover;
+            transition: 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        .newsletter_box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 370px;
+            background: #fff;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            padding: 15px;
+        }
+
+        .newsletter_box input {
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            flex: 1;
+            font-size: 16px;
+            color: #666;
+            width: 100%;
+        }
+
+        .newsletter_box button {
+            flex: 1;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .newsletter_box button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -50px;
+            width: 0;
+            height: 100%;
+            background: #0e2a4e;
+            /* dark overlay */
+            z-index: -1;
+            transition: left 0.5s ease;
+            /* smooth sliding */
+        }
+
+        .newsletter_box button:hover::before {
+            left: 0;
+            width: 100%;
+
+        }
+
+        .footer_bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, .15);
+            flex-wrap: wrap;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+        }
+
+        .footer_bottom p {
+            color: white;
+        }
+
+        .footer_bottom .left,
+        .footer_bottom .right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .footer_bottom i {
+            color: white;
+        }
+
+        .footer_bottom a {
+            color: #e63946;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .footer_bottom a:hover {
+            cursor: pointer;
+            color: white;
+            word-spacing: 3px;
+        }
+
+        .top_btn {
+            position: absolute;
+            right: 30px;
+            bottom: 30px;
+            width: 55px;
+            height: 55px;
+            background: #f44336;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 22px;
+        }
+
+        @media(max-width:768px) {
+
+            .footer {
+                padding: 50px 20px;
+            }
+
+            .footer_col h3 {
+                font-size: 30px;
+            }
+
+            .gallery .photo_box {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .newsletter button {
+                margin-top: 10px;
+                width: 100%;
+            }
+
+            .footer_bottom {
+                text-align: center;
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .newsletter_box {
+                width: 100%;
+                flex-direction: column;
+                height: auto;
+                gap: 10px;
+            }
+
+            .newsletter_box input {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .newsletter_box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white fw-bold" href="#">Coraluxe</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse " id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Pages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-red">Reservation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active"
+                style="background-image: url('assests/website1 images/luxury villa.jpg');">
+                <div class="hero-text">
+                    <h2>Escape to Pure Paradise</h2>
+                    <h5>Luxury Villas Above Turquoise Waters</h5>
+                    <a href="#" class="btn-red">Explore More</a>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-item"
+                style="background-image: url('assests/website1 images/pexels-asadphoto-9482132.jpg');">
+                <div class="hero-text">
+                    <h2>Relax in Style</h2>
+                    <h5>Exclusive Resorts for Your Comfort</h5>
+                    <a href="#" class="btn-red">Discover More</a>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-item" style="background-image: url('assests/website1 images/private villa.jpg');">
+                <div class="hero-text">
+                    <h2>Unforgettable Experiences</h2>
+                    <h5>Book Your Dream Vacation Today</h5>
+                    <a href="#" class="btn-red">Start Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form Overlay -->
+    <div class="booking-form">
+        <form class="row g-3">
+            <div class="col-md-3">
+                <input type="date" class="form-control" id="checkin" name="checkin" required>
+            </div>
+            <div class="col-md-3">
+                <input type="date" class="form-control" id="checkout" name="checkout" required>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" id="adults" name="adults">
+                    <option selected>Adults</option>
+                    <option value="1">1 Adult</option>
+                    <option value="2">2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" id="children" name="children">
+                    <option selected>Children</option>
+                    <option value="0">0 Child</option>
+                    <option value="1">1 Child</option>
+                    <option value="2">2 Children</option>
+                    <option value="3">3 Children</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn-red">Check</button>
+            </div>
+        </form>
+    </div>
+
+
+    <section class="welcome">
+        <div class="welcome_image">
+            <img src="/assests/website1 images/welcome image.jpg" alt="welcome image">
+        </div>
+
+        <div class="content">
+            <h4>Welcome</h4>
+            <h2>Coral Crown Resort</h2>
+            <h3>Baa Atol Maldives</h3>
+            <h5>One of the most beautiful Coral Beaches in the world</h5>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Est, alias vel veritatis iste quod
+                necessitatibus
+                nulla ducimus assumenda commodi sapiente culpa exercitationem, iusto deserunt voluptates at natus id
+                sint
+                laboriosam?Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam, fuga quis. Fugit, ratione
+                repudiandae, labore in mollitia, architecto commodi harum non ducimus omnis suscipit. Tempora ipsam
+                temporibus labore sint laboriosam.</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis, sunt! Nobis ea exercitationem cum culpa ut
+                itaque. Illo sapiente ipsa dignissimos asperiores aspernatur. In ipsum quibusdam delectus earum libero
+                sed.
+            </p>
+            <img src="assests/website1 images/signature_1.png" alt="signature" class="signature">
+            <h6>Hotel Manager </h6>
+        </div>
+
+    </section>
+
+    <section class="stats_section">
+        <div class="stats_overlay"></div>
+        <!-- <img src="assests/website1 images/private villa.jpg" alt="bg-image" style="width: 100%;height: 60vh;"> -->
+        <div class="stats_container">
+            <div class="stat_card">
+                <img src="/assests/website1 images/room.png" alt="total rooms">
+                <h3>1234</h3>
+                <h5>Total Rooms</h5>
+            </div>
+            <div class="stat_card">
+                <img src="assests/website1 images/guest.png" alt="total guests">
+                <h3>1234</h3>
+                <h5>Happy Guests</h5>
+            </div>
+            <div class="stat_card">
+                <img src="assests/website1 images/team-members.png" alt="team members">
+                <h3>1234</h3>
+                <h5>Team Members</h5>
+            </div>
+            <div class="stat_card">
+                <img src="assests/website1 images/award.png" alt="award won">
+                <h3>1234</h3>
+                <h5>Award Won</h5>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="our_rooms">
+
+        <h4 class="section-subtitle">Our Rooms</h4>
+
+        <h2 class="section-title">
+            Private Villas with Ocean Views
+        </h2>
+
+        <div class="container">
+
+            <!-- Room Card -->
+            <div class="card">
+
+                <div class="card_fluid">
+
+                    <div class="price-box">
+                        <h3>$100</h3>
+                        <p>Per Night</p>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/bed.png" alt="Bed">
+                        <h6>1 Bed</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/bath.png" alt="Bath">
+                        <h6>1 Bath</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/ac.png" alt="AC">
+                        <h6>AC</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/wi-fi.png" alt="WiFi">
+                        <h6>WiFi</h6>
+                    </div>
+
+                </div>
+
+                <div class="card_body">
+
+                    <div class="img_box">
+                        <img src="assests/website1 images/honeymoon villa.jpg" alt="Honeymoon Villa">
+
+                        <span class="room-size">
+                            20x25 Sqft
+                        </span>
+                    </div>
+
+                    <h3>Honeymoon Villa</h3>
+
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Inventore illo quia distinctio recusandae est excepturi.
+                    </p>
+
+                    <a href="#" class="btn-red">
+                        Check Availability
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="card">
+
+                <div class="card_fluid">
+
+                    <div class="price-box">
+                        <h3>$100</h3>
+                        <p>Per Night</p>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/bed.png" alt="Bed">
+                        <h6>1 Bed</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/bath.png" alt="Bath">
+                        <h6>1 Bath</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/ac.png" alt="AC">
+                        <h6>AC</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/wi-fi.png" alt="WiFi">
+                        <h6>WiFi</h6>
+                    </div>
+
+                </div>
+
+                <div class="card_body">
+
+                    <div class="img_box">
+                        <img src="assests/website1 images/deluxe room.jpg" alt="Deluxe Suite">
+
+                        <span class="room-size">
+                            20x25 Sqft
+                        </span>
+                    </div>
+
+                    <h3>Deluxe Suite</h3>
+
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Inventore illo quia distinctio recusandae est excepturi.
+                    </p>
+
+                    <a href="#" class="btn-red">
+                        Check Availability
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card_fluid">
+
+                    <div class="price-box">
+                        <h3>$100</h3>
+                        <p>Per Night</p>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/bed.png" alt="Bed">
+                        <h6>1 Bed</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/bath.png" alt="Bath">
+                        <h6>1 Bath</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/ac.png" alt="AC">
+                        <h6>AC</h6>
+                    </div>
+
+                    <div class="amenities">
+                        <img src="assests/website1 images/wi-fi.png" alt="WiFi">
+                        <h6>WiFi</h6>
+                    </div>
+
+                </div>
+
+                <div class="card_body">
+
+                    <div class="img_box">
+                        <img src="assests/website1 images/sea view room.jpg" alt="Sea View Room">
+
+                        <span class="room-size">
+                            20x25 Sqft
+                        </span>
+                    </div>
+
+                    <h3>Sea View Room</h3>
+
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                        Inventore illo quia distinctio recusandae est excepturi.
+                    </p>
+
+                    <a href="#" class="btn-red">
+                        Check Availability
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="feature">
+        <div class="container">
+            <div class="body">
+                <h4>Feature</h4>
+                <h2>Relax. Refresh. Renew</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum nam recusandae, provident saepe
+                    veritatis
+                    quam,
+                    delectus autem officiis ducimus praesentium deserunt eaque adipisci tempora esse similique debitis
+                    possimus
+                    molestiae corrupti?</p>
+                <div class="amenities">
+                    <div class="amn">
+                        <div>
+                            <img src="assests/website1 images/car.png" alt="car service">
+                        </div>
+                        <div class="amn_body">
+                            <h3>Pick & Drop Service</h3>
+                            <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur laboriosam et harum
+                                iure.</p>
+                        </div>
+
+                    </div>
+                    <div class="amn">
+                        <div>
+                            <img src="assests/website1 images/breakfast.png" alt="breakfast">
+                        </div>
+                        <div class="amn_body">
+                            <h3>Breakfast Included</h3>
+                            <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur laboriosam et harum
+                                iure.</p>
+                        </div>
+
+                    </div>
+                    <div class="amn">
+                        <div>
+                            <img src="assests/website1 images/wi-fi.png" alt="wifi">
+                        </div>
+                        <div class="amn_body">
+                            <h3> High-Speed Wifi</h3>
+                            <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur laboriosam et harum
+                                iure.</p>
+                        </div>
+
+                    </div>
+                    <div class="amn">
+                        <div>
+                            <img src="assests/website1 images/swimming pool.png" alt="Swimming pool">
+                        </div>
+                        <div class="amn_body">
+                            <h3> SwimmingPool </h3>
+                            <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur laboriosam et harum
+                                iure.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="feature_img">
+                <img src="assests/website1 images/girl beside pool.jpg" alt="girl beside pool">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="activities">
+        <h4>Activities</h4>
+        <h2> Dive Into Island Adventure </h2>
+        <div class="container">
+            <div class="card">
+                <div>
+                    <img src="assests/website1 images/breakfast.png" alt="breakfast">
+                    <h3>Food & Restraunt</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam magni dolores, maiores incidunt.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <img src="assests/website1 images/event room.png" alt="event room">
+                    <h3>Event Room</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam magni dolores, maiores incidunt.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <img src="assests/website1 images/beauty&health.png" alt="beauty&health.png">
+                    <h3>Beauty & Health</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam magni dolores, maiores incidunt.
+                    </p>
+
+                </div>
+            </div>
+            <div class="card">
+                <div>
+                    <img src="assests/website1 images/fitness corner.png" alt="fitness corner">
+                    <h3>Fitness Corner</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam magni dolores, maiores incidunt.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial">
+        <h4>Testimonial</h4>
+        <h2>
+            Guest Stories & Experiences
+        </h2>
+
+        <div class="carousel">
+            <div class="card">
+                <div class="comment">
+                    <img src="assests/website1 images/quotes.png" alt="quotes">
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum illo neque repudiandae earum
+                        minima officiis totam labore error architecto!</p>
+                </div>
+                <div class="bottom">
+                    <div class="portrait">
+                        <img src="assests/website1 images/portrait (1).jpg" alt="portrait 1">
+                    </div>
+                    <div class="about">
+                        <h5>Name Surname</h5>
+                        <h6>Profession</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="comment">
+                    <img src="assests/website1 images/quotes.png" alt="quotes">
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum illo neque repudiandae earum
+                        minima officiis totam labore error architecto!</p>
+                </div>
+                <div class="bottom">
+                    <div class="portrait">
+                        <img src="assests/website1 images/portrait (1).jpg" alt="portrait 1">
+                    </div>
+                    <div class="about">
+                        <h5>Name Surname</h5>
+                        <h6>Profession</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="comment">
+                    <img src="assests/website1 images/quotes.png" alt="quotes">
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum illo neque repudiandae earum
+                        minima officiis totam labore error architecto!</p>
+                </div>
+                <div class="bottom">
+                    <div class="portrait">
+                        <img src="assests/website1 images/portrait (1).jpg" alt="portrait 1">
+                    </div>
+                    <div class="about">
+                        <h5>Name Surname</h5>
+                        <h6>Profession</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="comment">
+                    <img src="assests/website1 images/quotes.png" alt="quotes">
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum illo neque repudiandae earum
+                        minima officiis totam labore error architecto!</p>
+                </div>
+                <div class="bottom">
+                    <div class="portrait">
+                        <img src="assests/website1 images/portrait (1).jpg" alt="portrait 1">
+                    </div>
+                    <div class="about">
+                        <h5>Name Surname</h5>
+                        <h6>Profession</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="comment">
+                    <img src="assests/website1 images/quotes.png" alt="quotes">
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum illo neque repudiandae earum
+                        minima officiis totam labore error architecto!</p>
+                </div>
+                <div class="bottom">
+                    <div class="portrait">
+                        <img src="assests/website1 images/portrait (1).jpg" alt="portrait 1">
+                    </div>
+                    <div class="about">
+                        <h5>Name Surname</h5>
+                        <h6>Profession</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="comment">
+                    <img src="assests/website1 images/quotes.png" alt="quotes">
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum illo neque repudiandae earum
+                        minima officiis totam labore error architecto!</p>
+                </div>
+                <div class="bottom">
+                    <div class="portrait">
+                        <img src="assests/website1 images/portrait (1).jpg" alt="portrait 1">
+                    </div>
+                    <div class="about">
+                        <h5>Name Surname</h5>
+                        <h6>Profession</h6>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </section>
+    <section class="blog">
+        <h4>Blog Post</h4>
+        <h2>Discover Hidden Island Beauty</h2>
+        <div class="container">
+            <div class="card">
+                <div class="top">
+                    <img src="assests/website1 images/book resort.jpg" alt="book resort">
+                    <div class="detail">
+                        <div class="calender">
+                            <h5>01</h5>
+                            <h6>Jan</h6>
+                        </div>
+                        <span style="color: #e63946;">👤</span>
+                        <span>Admin</span>
+                        <span>🎫</span>
+                        <span>Travel</span>
+                    </div>
+
+                </div>
+                <h3>How to book a resort in Maldives at the best price</h3>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illo, debitis non. Numquam eum, nihil ipsum
+                    amet pariatur.</p>
+
+                <button type="submit" class="btn-red">Read More</button>
+            </div>
+            <div class="card">
+                <div class="top">
+                    <img src="assests/website1 images/book resort.jpg" alt="book resort">
+                    <div class="detail">
+                        <div class="calender">
+                            <h5>01</h5>
+                            <h6>Jan</h6>
+                        </div>
+                        <span>👤</span>
+                        <span>Admin</span>
+                        <span>🎫</span>
+                        <span>Travel</span>
+                    </div>
+
+                </div>
+                <h3>How to book a resort in Maldives at the best price</h3>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illo, debitis non. Numquam eum, nihil ipsum
+                    amet pariatur.</p>
+
+                <button type="submit" class="btn-red">Read More</button>
+            </div>
+            <div class="card">
+                <div class="top">
+                    <img src="assests/website1 images/book resort.jpg" alt="book resort">
+                    <div class="detail">
+                        <div class="calender">
+                            <h5>01</h5>
+                            <h6>Jan</h6>
+                        </div>
+                        <span>👤</span>
+                        <span>Admin</span>
+                        <span>🎫</span>
+                        <span>Travel</span>
+                    </div>
+
+                </div>
+                <h3>How to book a resort in Maldives at the best price</h3>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illo, debitis non. Numquam eum, nihil ipsum
+                    amet pariatur.</p>
+
+                <button type="submit" class="btn-red">Read More</button>
+            </div>
+
+
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer_container">
+            <div class="footer_col">
+                <h3>Get in Touch</h3>
+
+                <p><i class="fa-solid fa-location-dot"></i> 123 Street, New York, USA</p>
+
+                <p><i class="fa-solid fa-phone"></i> +012 345 67890</p>
+
+                <p><i class="fa-solid fa-envelope"></i> info@example.com</p>
+
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer_col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> About Us</a> </li>
+
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Contact Us </a></li>
+
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Our Services</a></li>
+
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Terms & Conditions</a></li>
+
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Support</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer_col">
+                <div class="gallery">
+                    <h3>Gallery</h3>
+                    <div class="photo_box">
+                        <div class="pht">
+                            <img src="assests/website1 images/deluxe room.jpg" alt="">
+                        </div>
+                        <div class="pht">
+                            <img src="assests/website1 images/deluxe room.jpg" alt="">
+                        </div>
+                        <div class="pht">
+                            <img src="assests/website1 images/deluxe room.jpg" alt="">
+                        </div>
+                        <div class="pht">
+                            <img src="assests/website1 images/deluxe room.jpg" alt="">
+                        </div>
+                        <div class="pht">
+                            <img src="assests/website1 images/deluxe room.jpg" alt="">
+                        </div>
+                        <div class="pht">
+                            <img src="assests/website1 images/deluxe room.jpg" alt="">
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="footer_col">
+                <h3>Newsletter</h3>
+
+                <p>
+                    Dolor amet sit justo amet elitr clita ipsum elitr est.
+                </p>
+
+                <form class="newsletter_box">
+                    <input type="email" placeholder="Your email">
+                    <button>SignUp</button>
+                </form>
+            </div>
+
+        </div>
+        <div class="footer_bottom">
+            <div class="left">
+                <i class="fa-regular fa-copyright"></i>
+                <a href="#">Your Site Name</a>
+                <p>, All Rights Reserved</p>
+            </div>
+            <div class="right">
+                <p>Designed by</p>
+                <a href="">HTML Codex</a>
+                <a href="#" class="top_btn">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+
+    </footer>
+
+
+
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
