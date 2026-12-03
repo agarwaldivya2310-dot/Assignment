@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home Decor Landing Page</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background-color: #eae9e4;
+
+        }
+
+        /* top bar */
+        .top-bar {
+            background: #4f3d31;
+            color: #fff;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 2px;
+            padding: 8px 2px;
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background: #f7f5f1;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-family: serif;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .navbar-nav .nav-link {
+            color: #4f3d31;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-family: sans-serif;
+            margin: 0 8px;
+            transition: .3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #d08132;
+        }
+
+        .nav-icons a {
+            color: #4f3d31;
+            margin-left: 18px;
+            font-size: 18px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-icons a:hover {
+            color: #d08132;
+        }
+
+        /*   Hero Section  */
+        .hero {
+            height: 80vh;
+            background: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1600') center/cover no-repeat;
+            position: relative;
+        }
+
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            width: 90%;
+        }
+
+        .hero-content .small-text {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, serif;
+            font-size: 58px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .btn-shop {
+            background: #fff;
+            border: none;
+            color: #333;
+            padding: 12px 30px;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .btn-shop:hover {
+            background: #c58f59;
+            color: #fff;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media(max-width:991px) {
+
+            .navbar-nav {
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .hero {
+                height: 70vh;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .hero-content .small-text {
+                font-size: 11px;
+            }
+        }
+
+
+
+
+        /* about us section */
+
+        .about-section {
+            padding: 80px 0px;
+
+        }
+
+        /* Left Card */
+        .left-card {
+            background: #fff;
+            position: relative;
+        }
+
+        .left-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            background: #f3efeb;
+        }
+
+        .card-content p {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .shop-btn {
+            background: #7c5338;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .shop-btn:hover {
+            background: #5f3f2a;
+        }
+
+        /* Right Content */
+        .section-tag {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .right-heading {
+            font-family: Georgia, serif;
+            color: #7b5947;
+            font-size: 38px;
+            line-height: 1.05;
+            margin: 12px 0 30px;
+        }
+
+        .right-image {
+            overflow: hidden;
+
+        }
+
+        .right-image img {
+            width: 100%;
+            object-fit: cover;
+            height: 650px;
+        }
+
+        /* Responsive */
+        @media(max-width:991px) {
+
+            .right-heading {
+                font-size: 38px;
+            }
+
+            .right-image img {
+                height: 450px;
+            }
+
+            .right-card {
+                order: 1;
+            }
+
+            .left-card {
+                margin-bottom: 40px;
+                order: 2;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .right-heading {
+                font-size: 30px;
+            }
+
+            .right-image img {
+                height: 350px;
+            }
+        }
+
+
+        /* =========================
+   COMMON SECTION TITLE
+========================= */
+        .sub-title {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: #7d5647;
+            font-size: 48px;
+            margin-bottom: 50px;
+        }
+
+        /* =========================
+   CATEGORY SECTION
+========================= */
+
+        .category-section {
+            padding: 80px 0;
+        }
+
+        .category-box {
+            text-align: center;
+        }
+
+        .icon-box {
+            width: 100px;
+            height: 100px;
+            background: #734b3a;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .4s;
+        }
+
+        .icon-box i {
+            color: #f5dacc;
+            font-size: 38px;
+        }
+
+        .icon-box:hover {
+            transform: translateY(-8px);
+            background: #8b5f4b;
+        }
+
+        .category-box h6 {
+            margin-top: 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* =========================
+   PRODUCTS
+========================= */
+
+        .collection-section {
+            padding-bottom: 80px;
+        }
+
+        .product-card {
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            transition: .3s ease;
+
+        }
+
+        .product-card img:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-title {
+            font-size: 22px;
+            color: #7d5647;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 16px;
+        }
+
+        /* Tall Product */
+        .product-tall img {
+            height: 500px;
+        }
+
+        .product-medium img {
+            height: 420px;
+        }
+
+        /* Responsive */
+
+        @media(max-width:991px) {
+
+            .main-title {
+                font-size: 34px;
+            }
+
+            .icon-box {
+                width: 90px;
+                height: 90px;
+            }
+
+            .product-card {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .main-title {
+                font-size: 26px;
+            }
+
+            .product-card img,
+            .product-tall img,
+            .product-medium img {
+                height: 300px;
+            }
+        }
+
+
+
+        /* DEALS TODAY */
+
+        .deal-section {
+            padding: 80px 0;
+        }
+
+        .deal-wrapper {
+            overflow: hidden;
+        }
+
+
+        .left-box {
+            height: 550;
+            overflow: hidden;
+        }
+
+        .left-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s ease;
+        }
+
+        .left-image img:hover {
+            transform: scale(1.08);}
+
+            .right-box {
+                text-align: center;
+                background-color: #5f3f2a;
+                color: #eae9e4;
+                padding: 50px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        FALL FOR IT. SHOP THE NEW FALL COLLECTION
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">OFS</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">New!</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home Décor</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Dining & Entertainment</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Bed & Bath</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sale</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Inspiration</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Our Story</a>
+                    </li>
+
+                </ul>
+
+                <div class="nav-icons">
+
+                    <a href="#">
+                        <i class="bi bi-bag"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-heart"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-person"></i>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="small-text">
+                LAYER IN THE SEASON
+            </div>
+
+            <h1>
+                SHEA'S FALL BEDDING<br>
+                FAVORITES
+            </h1>
+
+            <button class="btn btn-shop">
+                SHOP NOW
+            </button>
+
+        </div>
+
+    </section>
+    <!-- -------------about us---------- -->
+    <section class="about-section">
+        <div class="container">
+
+            <div class="row align-items-start g-5">
+
+                <!-- Left Card -->
+                <div class="col-lg-5 order-2 order-lg-1">
+
+                    <div class="left-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800" alt="Chair">
+
+                        <div class="card-content">
+
+                            <p>
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                Nisi vel eligendi ac felis est eum ut libero.
+                                Vel etiam amet nec semper ullamcorper eu.
+                            </p>
+
+                            <button class="shop-btn">
+                                Shop Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Right Content -->
+                <div class="col-lg-7 order-1 order-lg-2">
+
+                    <span class="section-tag">
+                        ABOUT US
+                    </span>
+
+                    <h2 class="right-heading">
+                        CRAFTSMANSHIP & <br>
+                        SUSTAINABILITY
+                    </h2>
+
+                    <div class="right-image">
+
+                        <img src="https://images.unsplash.com/photo-1772442364571-c340bcc2efc0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Decor">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- CATEGORY SECTION -->
+    =
+    <section class="category-section">
+
+        <div class="container">
+
+            <div class="sub-title">
+                Categories
+            </div>
+
+            <h2 class="main-title">
+                SHOP BY CATEGORIES
+            </h2>
+
+            <div class="row justify-content-center g-4">
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-house-door"></i>
+                        </div>
+                        <h6>Sofa</h6>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-lamp"></i>
+                        </div>
+                        <h6>Chair</h6>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-grid-3x3-gap"></i>
+                        </div>
+                        <h6>Dining Table</h6>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <h6>Lights</h6>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-display"></i>
+                        </div>
+                        <h6>Beds</h6>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        <h6>Tea Tables</h6>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg">
+                    <div class="category-box">
+                        <div class="icon-box">
+                            <i class="bi bi-flower1"></i>
+                        </div>
+                        <h6>Decor</h6>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- COLLECTION SECTION -->
+
+
+    <section class="collection-section">
+
+        <div class="container">
+
+            <div class="sub-title">
+                New Arrivals
+            </div>
+
+            <h2 class="main-title">
+                LET'S LOOK AT SOME FRESH COLLECTIONS
+            </h2>
+
+            <div class="row align-items-end g-4">
+
+                <div class="col-lg col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1509764866569-93cd1fc07dc4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Wooden Chair</h5>
+                        <div class="price">$56.00</div>
+                    </div>
+                </div>
+
+                <div class="col-lg col-md-6">
+                    <div class="product-card product-medium">
+                        <img src="https://images.unsplash.com/photo-1722876599298-dbdf5c4006f5?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Ceramics</h5>
+                        <div class="price">$56.00</div>
+                    </div>
+                </div>
+
+                <div class="col-lg col-md-6">
+                    <div class="product-card product-tall">
+                        <img src="https://images.unsplash.com/photo-1642689703515-1dcf91a784a5?q=80&w=427&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Home Light</h5>
+                        <div class="price">$56.00</div>
+                    </div>
+                </div>
+
+                <div class="col-lg col-md-6">
+                    <div class="product-card product-medium">
+                        <img src="https://images.unsplash.com/photo-1759722668778-2fad946bbb5f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Sofa Bed</h5>
+                        <div class="price">$56.00</div>
+                    </div>
+                </div>
+
+                <div class="col-lg col-md-6 mx-md-auto">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1778641603096-2e82d2f77401?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Wooden Table</h5>
+                        <div class="price">$56.00</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section class="more-collection">
+        <div class="container">
+
+            <div class="sub-title">
+                Products
+            </div>
+
+            <h2 class="main-title">
+                YOU MAY ALSO LIKE
+            </h2>
+
+            <div class="row align-items-end g-4">
+
+                <div class="col-lg col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1784653549420-a6a03d41951c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Bed</h5>
+                        <div class="price">$220.00</div>
+                    </div>
+                </div>
+                <div class="col-lg col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1735030921637-cac412ac1d6e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Vase</h5>
+                        <div class="price">$110.00</div>
+                    </div>
+                </div>
+                <div class="col-lg col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1704697475935-46009ec1d1e7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Arm Chair</h5>
+                        <div class="price">$110.00</div>
+                    </div>
+                </div>
+                <div class="col-lg col-md-6">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1618220252344-8ec99ec624b1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h5 class="product-title">Mirror</h5>
+                        <div class="price">$110.00</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="deal-section">
+        <div class="container px-lg-4"></div>
+
+        <div class=" row g-0 deal-wrapper">
+
+            <div class=" col-lg-7 ">
+                <div class="left-box">
+                    <img src="https://images.unsplash.com/photo-1745429523617-0d837856ca35?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="">
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="right-box">
+                    <div class="sub-title">
+                        DEALS TODAY
+                    </div>
+
+                    <h2 class="main-title">
+                        END OF REASON SALE UPTO 50% OFF
+                    </h2>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius assumenda, velit pariatur iusto
+                        dignissimos nam! Corporis, distinctio. Eligendi rem non quos pariatur labore illum laboriosam
+                        quas
+                        est, temporibus assumenda in!</p>
+
+                    <button class="shop-btn">
+                        EXPLORE PRODUCTS
+                    </button>
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
